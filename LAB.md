@@ -15,7 +15,76 @@ Svara kort och ange för varje svar var i koden du kontrollerade det (`ClassName
 
 **Klassdiagram:** Kunde agenten slutföra uppgiften? I vilket format skapade agenten diagrammet? Stämmer diagrammet överens med koden?
 
-Inget klassdiagram skapades i denna genomgång, så format och överensstämmelse med koden kan inte bedömas.
+Ja. Diagrammet är skrivet i Mermaid och visar paketets top-level-klasser, deras arv och implementerade gränssnitt. Nästlade hjälptyper visas inte.
+
+```mermaid
+classDiagram
+    class Node {
+        <<abstract>>
+    }
+    class LeafNode {
+        <<abstract>>
+    }
+    class Element
+    class Document
+    class FormElement
+    class Comment
+    class DataNode
+    class DocumentType
+    class ProcessingInstruction
+    class TextNode
+    class CDataNode
+    class XmlDeclaration
+
+    class Attribute
+    class Attributes
+    class Entities
+    class EntitiesData
+    class NodeInternals
+    class NodeIterator
+    class NodeUtils
+    class Printer
+    class Range
+
+    class Cloneable {
+        <<interface>>
+    }
+    class Iterable {
+        <<interface>>
+    }
+    class Iterator {
+        <<interface>>
+    }
+    class MapEntry {
+        <<interface>>
+    }
+    class NodeFilter {
+        <<interface>>
+    }
+
+    Node <|-- LeafNode
+    Node <|-- Element
+    Element <|-- Document
+    Element <|-- FormElement
+    LeafNode <|-- Comment
+    LeafNode <|-- DataNode
+    LeafNode <|-- DocumentType
+    LeafNode <|-- ProcessingInstruction
+    LeafNode <|-- TextNode
+    TextNode <|-- CDataNode
+    LeafNode <|-- XmlDeclaration
+
+    Node ..|> Cloneable
+    Attribute ..|> Cloneable
+    Attributes ..|> Cloneable
+    Element ..|> Iterable : Iterable Element
+    Attributes ..|> Iterable : Iterable Attribute
+    Attribute ..|> MapEntry : java.util.Map.Entry
+    NodeIterator ..|> Iterator
+    Printer ..|> NodeFilter
+```
+
+`Cloneable`, `Iterable`, `Iterator` och `Map.Entry` är Java-gränssnitt; `NodeFilter` finns i `org.jsoup.select`. Arv och gränssnitt i diagrammet överensstämmer med klassdeklarationerna i `org.jsoup.nodes`.
 
 ## Del 2 och 3: Bygg och granska
 
