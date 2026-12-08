@@ -86,6 +86,10 @@ classDiagram
 
 `Cloneable`, `Iterable`, `Iterator` och `Map.Entry` är Java-gränssnitt; `NodeFilter` finns i `org.jsoup.select`. Arv och gränssnitt i diagrammet överensstämmer med klassdeklarationerna i `org.jsoup.nodes`.
 
+Diagrammet finns även som SVG-bild i [uml/jsoup-nodes-class-diagram.svg](uml/jsoup-nodes-class-diagram.svg):
+
+![Klassdiagram över org.jsoup.nodes](uml/jsoup-nodes-class-diagram.svg)
+
 ## Del 2 och 3: Bygg och granska
 
 Besvara följande för varje uppgift (1-4) du/ni hunnit med:
