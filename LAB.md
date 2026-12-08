@@ -7,10 +7,15 @@ Namn:
 Svara kort och ange för varje svar var i koden du kontrollerade det (`ClassName.java:rad`).
 
 1. Vad händer när man anropar `Jsoup.parse(String)`? Vilka klasser är inblandade?
+   Metoden anropar `Parser.parse(html, "")`, som skapar en `HtmlTreeBuilder` och låter den läsa HTML-texten och bygga ett `Document` (Jsoup.java:77–79; Parser.java:280–282; TreeBuilder.java:81–85). De centrala klasserna är `Jsoup`, `Parser`, `HtmlTreeBuilder`, `TreeBuilder` och `Document`.
 2. Vilka klasser ärver från `Node`? Vilka är abstrakta, och vad är `LeafNode` till för?
+   Direkt ärver `Element` och `LeafNode` från `Node`; via dem ärver även `Document` och `FormElement`, samt `Comment`, `DataNode`, `DocumentType`, `ProcessingInstruction`, `TextNode` och `XmlDeclaration`. `Node` och `LeafNode` är abstrakta. `LeafNode` är gemensam basklass för noder utan barn, till exempel text- och kommentarsnoder (Node.java:26; Element.java:50; LeafNode.java:10–13; Document.java:26; FormElement.java:22; Comment.java:13; DataNode.java:9; DocumentType.java:13; ProcessingInstruction.java:16; TextNode.java:12; XmlDeclaration.java:12).
 3. Vad är `NodeVisitor`? Ge ett exempel på en klass i jsoup som implementerar det.
+   `NodeVisitor` är ett gränssnitt för djup-först-traversering av noder, med `head` när en nod nås och `tail` efter dess barn; `tail` är valfri (NodeVisitor.java:7–13, 26–27, 50, 63). Exempel: `HtmlToPlainText.FormattingVisitor` (HtmlToPlainText.java:69–77).
 
-`**Klassdiagram**: Kunde agenten slutföra uppgiften? I vilket format skapade agenten diagrammet? Stämmer diagrammet överens med koden?
+**Klassdiagram:** Kunde agenten slutföra uppgiften? I vilket format skapade agenten diagrammet? Stämmer diagrammet överens med koden?
+
+Inget klassdiagram skapades i denna genomgång, så format och överensstämmelse med koden kan inte bedömas.
 
 ## Del 2 och 3: Bygg och granska
 
