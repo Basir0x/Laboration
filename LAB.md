@@ -15,7 +15,7 @@ Svara kort och ange för varje svar var i koden du kontrollerade det (`ClassName
 
 **Klassdiagram:** Kunde agenten slutföra uppgiften? I vilket format skapade agenten diagrammet? Stämmer diagrammet överens med koden?
 
-Ja. Diagrammet är skrivet i Mermaid och visar paketets top-level-klasser, deras arv och implementerade gränssnitt. Nästlade hjälptyper visas inte.
+Ja. En jämförelse med koden visar att diagrammets 21 top-level-klasser och de markerade arv- och gränssnittsrelationerna stämmer (Node.java:26; LeafNode.java:12; Element.java:50; Attribute.java:20; Attributes.java:46; NodeIterator.java:17; Printer.java:14). Diagrammet är skrivet i Mermaid och är en översikt: fält, metoder, associationer och nästlade typer visas inte.
 
 ```mermaid
 classDiagram
