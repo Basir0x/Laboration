@@ -180,6 +180,23 @@ public class Element extends Node implements Iterable<Element> {
     }
 
     /**
+     * Get the heading level of this element.
+     *
+     * @return the heading level (1-6), or 0 if this element is not a heading
+     */
+    public int headingLevel() {
+        switch (normalName()) {
+            case "h1": return 1;
+            case "h2": return 2;
+            case "h3": return 3;
+            case "h4": return 4;
+            case "h5": return 5;
+            case "h6": return 6;
+            default: return 0;
+        }
+    }
+
+    /**
      Test if this Element has the specified normalized name, and is in the specified namespace.
      * @param normalName a normalized element name (e.g. {@code div}).
      * @param namespace the namespace

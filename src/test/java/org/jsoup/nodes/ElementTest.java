@@ -100,6 +100,18 @@ public class ElementTest {
     }
 
     @Test
+    public void headingLevel() {
+        Parser parser = Parser.htmlParser().settings(ParseSettings.preserveCase);
+        Document doc = parser.parseInput("<H1></H1><h2></h2><H3></H3><h4></h4><H5></H5><h6></h6><h7></h7><header></header><div></div>", "");
+
+        for (int i = 0; i < 6; i++)
+            assertEquals(i + 1, doc.body().child(i).headingLevel());
+        assertEquals(0, doc.body().child(6).headingLevel());
+        assertEquals(0, doc.body().child(7).headingLevel());
+        assertEquals(0, doc.body().child(8).headingLevel());
+    }
+
+    @Test
     public void getNamespacedElementsByTag() {
         Document doc = Jsoup.parse("<div><abc:def id=1>Hello</abc:def></div>");
         Elements els = doc.getElementsByTag("abc:def");
